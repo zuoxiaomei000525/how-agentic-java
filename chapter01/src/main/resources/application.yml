@@ -1,0 +1,19 @@
+# 模型服务（OpenAI 兼容接口，示例默认 DeepSeek）
+spring:
+  ai:
+    openai:
+      base-url: ${BOOK_BASE_URL:https://api.deepseek.com/v1}
+      api-key: ${BOOK_API_KEY:}
+      chat:
+        options:
+          model: ${BOOK_MODEL:deepseek-chat}
+
+# Tavily 网页搜索服务
+tavily:
+  api-key: ${TAVILY_API_KEY:}
+
+# 章节目录（travel_assistant 的工作目录）
+howagentic:
+  chapter01:
+    documents-dir: ${HOWAGENTIC_DOCS_DIR:./documents}
+    output-dir: ${HOWAGENTIC_OUTPUT_DIR:./runs}
