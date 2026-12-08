@@ -1,0 +1,9 @@
+{
+  "journey": "20261111-225736-8f9dab",
+  "lesson": "功率与音量存在联动关系：音箱数量决定音量下限，两者共同影响总功率。",
+  "source_event_ids": ["e006"],
+  "source_rule": "灯笼每盏 2W，音箱每个 30W；总功率不得超过场地上限",
+  "delivery_event_id": "e011",
+  "plan": {"chairs": 6, "end": 1110, "guests": 12, "lanterns": 3, "place": "square", "speakers": 1, "start": 1080, "volume": 1},
+  "result": {"ok": true, "errors": [], "watts": 36}
+}

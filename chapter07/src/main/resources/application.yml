@@ -1,0 +1,21 @@
+# 模型服务（OpenAI 兼容接口，示例默认 DeepSeek；与 Python 版 LLM_* 环境变量对应）
+spring:
+  ai:
+    openai:
+      base-url: ${BOOK_BASE_URL:https://api.deepseek.com/v1}
+      api-key: ${BOOK_API_KEY:}
+      chat:
+        options:
+          model: ${BOOK_MODEL:deepseek-chat}
+
+# 本章（自进化智能体 / 灯火小镇）自有配置
+howagentic:
+  chapter07:
+    # 独立实验工作目录根（对应 Python 版 --workspace 参数缺省）
+    workspace-dir: ${HOWAGENTIC_WORKSPACE:./results}
+    # 小镇旅程存档目录（可指向 Python 版 town/runs 以复用已有旅程）
+    runs-dir: ${HOWAGENTIC_RUNS_DIR:./runs}
+    # 操作快照时冻结的本模块源码目录
+    source-dir: ${HOWAGENTIC_SOURCE_DIR:./src/main/java}
+    # 单个工作目录的 HTTP 请求预算（Python 版 lab_core.CAP）
+    call-cap: ${HOWAGENTIC_CALL_CAP:60}
