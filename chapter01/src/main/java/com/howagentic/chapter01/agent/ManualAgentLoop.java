@@ -13,7 +13,7 @@ import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.model.tool.ToolCallingChatOptions;
+import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.stereotype.Component;
@@ -48,7 +48,9 @@ public class ManualAgentLoop {
         messages.add(new UserMessage(task));
 
         for (int round = 0; round < maxCalls; round++) {
-            ToolCallingChatOptions options = ToolCallingChatOptions.builder()
+            // 使用模型专属 OpenAiChatOptions 而非泛型 ToolCallingChatOptions，
+            // 保证运行时与 OpenAI 兼容接口（含工具调用）完全匹配。
+            OpenAiChatOptions options = OpenAiChatOptions.builder()
                     .toolCallbacks(toolCallbacks)
                     .build();
             ChatResponse response = chatModel.call(new Prompt(messages, options));
