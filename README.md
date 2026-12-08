@@ -22,7 +22,7 @@
 | `chapter07` | 第 7 章 自进化智能体（灯火小镇） | ✅ 已转换 |
 | `chapter08` | 第 8 章 Agentic RL | ⛔ 保留 Python（见下） |
 | `chapter09` | 第 9 章 具身智能体 | ⛔ 保留 Python（见下） |
-| `chapter10` | 第 10 章 Agent Infra（沙盒 / 调度 / 预算） | 🚧 转换中 |
+| `chapter10` | 第 10 章 Agent Infra（沙盒 / 调度 / 预算） | ✅ 已转换 |
 
 ## 转换原则
 
