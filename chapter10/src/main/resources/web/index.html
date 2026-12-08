@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能体工作台 · Agent Infra（Java 版）</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">▧ 工作台<small>AGENT WORKBENCH · JAVA</small></div>
+  <button id="new-task" class="primary small">＋ 创建任务</button>
+  <div class="section-label">工作空间 <span id="task-count">00</span></div>
+  <nav id="tasks"></nav>
+  <div class="sidebar-bottom">
+    <div class="engine"><span class="dot" id="engine-dot"></span><span id="engine-name">检查运行环境</span></div>
+    <p>每项任务，一个独立沙盒。<br>文件保留，资源按需使用。</p>
+  </div>
+</aside>
+<main>
+  <header>
+    <div class="breadcrumbs">▧ <span>/</span> <b id="page-location">工作台</b></div>
+    <div class="header-actions">
+      <span id="slots">正在连接工作台</span>
+      <button id="model-button"><span class="dot"></span> 连接模型</button>
+    </div>
+  </header>
+
+  <section id="welcome">
+    <div class="home-hero">
+      <div class="home-copy">
+        <div class="eyebrow">AGENT WORKBENCH</div>
+        <h1>你的 Agent，<br><span>有了自己的电脑。</span></h1>
+        <p class="intro">交给它一项任务，在这里看它完成。</p>
+        <div class="home-actions"><button id="start-example" class="primary">开始任务 <span>↗</span></button></div>
+        <p class="home-hint" id="start-hint">从连接模型开始，一步一步完成。</p>
+      </div>
+      <div class="home-machine">
+        <div class="launch-screen">
+          <div class="screen-topline"><span>独立工作空间</span><span>Java 受限沙盒</span></div>
+          <div class="screen-center"><h2 id="home-readiness">正在连接工作台</h2><p id="home-readiness-copy">检查运行环境</p></div>
+          <div class="screen-apps"><div><span>▤</span>文件</div><div><span>›_</span>终端</div><div><span>◎</span>浏览器</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workspace" hidden>
+    <div class="task-heading">
+      <div>
+        <div class="eyebrow" id="task-id"></div>
+        <h1 id="task-title"></h1>
+        <p id="task-stage"></p>
+      </div>
+      <div class="task-actions" id="task-actions"></div>
+    </div>
+    <div id="notice" class="notice" hidden></div>
+    <div class="workspace-grid">
+      <div class="work-panel">
+        <div class="tabs">
+          <button data-tab="preview" class="selected">作品预览</button>
+          <button data-tab="desktop">Agent 电脑</button>
+          <button data-tab="files">交付文件</button>
+          <button data-tab="brief">任务说明</button>
+          <button data-tab="timeline">运行分析</button>
+          <span id="task-status" class="status"></span>
+        </div>
+        <div class="view" id="view"></div>
+        <div class="panel-footer"><span id="view-caption"></span><a id="download" hidden>下载作品 ↓</a></div>
+      </div>
+      <aside class="activity">
+        <div class="activity-title"><h3>执行过程</h3><span class="pulse"></span></div>
+        <div class="metrics"><div><b id="calls">0</b><span>模型请求</span></div><div><b id="tokens">0</b><span>已知 token</span></div></div>
+        <div id="events"></div>
+      </aside>
+    </div>
+  </section>
+  <footer>第 10 章 Agent Infra（Java 版） · 环境 · 持久状态 · 任务调度</footer>
+</main>
+
+<dialog id="model-dialog">
+  <form id="model-form">
+    <div class="dialog-top"><span class="eyebrow">MODEL CONNECTION</span><button type="button" data-close>×</button></div>
+    <h2>连接你的模型</h2>
+    <p>使用支持工具调用的 Chat Completions 接口。密钥只保存在本机服务内存中，重启后需要重新填写。</p>
+    <label>API 地址<input name="base" placeholder="https://服务商地址/v1" required></label>
+    <label>模型 ID<input name="model" placeholder="服务商提供的模型 ID" required></label>
+    <label>API 密钥<input name="key" type="password" autocomplete="off" placeholder="只用于本机模型请求" required></label>
+    <div class="form-error"></div>
+    <button class="primary" type="submit">保存连接</button>
+    <small>保存不会发出付费请求；提交任务后才开始调用。</small>
+  </form>
+</dialog>
+
+<dialog id="task-dialog">
+  <form id="task-form">
+    <div class="dialog-top"><span class="eyebrow">新的工作空间</span><button type="button" data-close>×</button></div>
+    <h2>从一项小任务开始</h2>
+    <p>要求已经准备好，你也可以按自己的想法修改。</p>
+    <label class="task-choice">选择任务
+      <select name="kind">
+        <optgroup label="示例任务">
+          <option value="webpage" selected>制作活动网页</option>
+          <option value="code_repair">修复预约程序</option>
+        </optgroup>
+        <option value="general">自己的任务</option>
+      </select>
+    </label>
+    <label>任务名称<input name="title" maxlength="80" placeholder="例如：整理本周销售数据" required></label>
+    <label>任务说明<textarea name="prompt" rows="6" placeholder="要完成什么？使用哪些材料？最终希望得到哪些文件、满足哪些要求？" required></textarea></label>
+    <label class="upload-label">添加材料 <small>可选</small>
+      <input id="material-input" type="file" multiple>
+      <small>最多 10 份，单份 2 MB，合计 5 MB。优先使用文本、CSV、JSON 或代码文件。</small>
+    </label>
+    <div id="material-list"></div>
+    <div class="form-error" role="alert"></div>
+    <button class="primary" type="submit">开始这项任务 <span>→</span></button>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

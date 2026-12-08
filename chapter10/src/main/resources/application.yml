@@ -1,0 +1,23 @@
+# 模型服务（OpenAI 兼容接口，示例默认 DeepSeek）。
+# 优先读 BOOK_* 系列（与第 1 章一致），也可用 Python 版同名的 LLM_* 系列覆盖。
+spring:
+  ai:
+    openai:
+      base-url: ${BOOK_BASE_URL:${LLM_BASE_URL:https://api.deepseek.com/v1}}
+      api-key: ${BOOK_API_KEY:${LLM_API_KEY:}}
+      chat:
+        options:
+          model: ${BOOK_MODEL:${LLM_MODEL_ID:deepseek-chat}}
+
+# 第 10 章自有配置（Agent Infra 工作台）
+howagentic:
+  chapter10:
+    # 实验输出根目录（每个实验在其下新建 <实验名>-<时间戳>-<随机6位>/ 数据目录）
+    results-dir: ${HOWAGENTIC_RESULTS_DIR:./results}
+    # 工作台（workbench 模式）的默认数据目录与端口
+    workbench-data: ${HOWAGENTIC_WORKBENCH_DATA:./.runtime}
+    workbench-port: ${HOWAGENTIC_WORKBENCH_PORT:18780}
+    preview-port: ${HOWAGENTIC_PREVIEW_PORT:18781}
+    # 工作台并发执行位置与单任务请求上限
+    slots: ${HOWAGENTIC_SLOTS:2}
+    max-calls: ${HOWAGENTIC_MAX_CALLS:12}

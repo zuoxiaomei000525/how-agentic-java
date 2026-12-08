@@ -1,0 +1,5 @@
+# 实验输出与工作台数据（对应 Python 版 results/、.runtime/、*.zip）
+results/
+.runtime/
+*.zip
+target/
