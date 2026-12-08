@@ -1,0 +1,25 @@
+# 模型服务（OpenAI 兼容接口，示例默认 DeepSeek）
+spring:
+  ai:
+    openai:
+      base-url: ${BOOK_BASE_URL:https://api.deepseek.com/v1}
+      api-key: ${BOOK_API_KEY:}
+      chat:
+        options:
+          model: ${BOOK_MODEL:deepseek-chat}
+
+# Tavily 网页搜索服务
+tavily:
+  api-key: ${TAVILY_API_KEY:}
+
+# 章节目录（travel_assistant 的工作目录）与上下文预算
+howagentic:
+  chapter03:
+    documents-dir: ${HOWAGENTIC_DOCS_DIR:./documents}
+    output-dir: ${HOWAGENTIC_OUTPUT_DIR:./runs}
+    max-calls: 8
+    max-searches: 4
+    context:
+      # 上下文总预算与预留量（对应 Python 版 config.toml 的 [context] 段）
+      max-tokens: 12000
+      reserve-tokens: 3000

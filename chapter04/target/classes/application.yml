@@ -1,0 +1,35 @@
+# 模型服务（OpenAI 兼容接口，示例默认 DeepSeek）
+spring:
+  ai:
+    openai:
+      base-url: ${BOOK_BASE_URL:https://api.deepseek.com/v1}
+      api-key: ${BOOK_API_KEY:}
+      chat:
+        options:
+          model: ${BOOK_MODEL:deepseek-chat}
+      embedding:
+        options:
+          model: ${BOOK_EMBEDDING_MODEL:}
+        # 说明：spring-ai-starter-model-openai 自带 EmbeddingModel，可调用服务商的
+        # /embeddings 接口。若 BOOK_EMBEDDING_MODEL 未配置（例如 DeepSeek 不支持
+        # embeddings），dense 检索自动退化为"内存字符二元组向量"简化实现，无需模型接口。
+
+# Tavily 网页搜索服务（纯本地资料任务可留空）
+tavily:
+  api-key: ${TAVILY_API_KEY:}
+
+# 章节目录与实验参数（缺省路径以 chapter04 为工作目录运行 mvn spring-boot:run 时有效）
+howagentic:
+  chapter04:
+    knowledge-dir: ${HOWAGENTIC_KNOWLEDGE_DIR:./src/main/resources/knowledge}
+    documents-dir: ${HOWAGENTIC_DOCUMENTS_DIR:./src/main/resources/documents}
+    output-dir: ${HOWAGENTIC_OUTPUT_DIR:./runs}
+    retrieval-mode: ${RETRIEVAL_MODE:lexical}
+    embedding-model: ${BOOK_EMBEDDING_MODEL:}
+    user-id: ${HOWAGENTIC_USER_ID:reader}
+    trip: ${HOWAGENTIC_TRIP:hangzhou}
+    max-calls: 10
+    max-tools: 16
+    chunk-size: 420
+    chunk-overlap: 100
+    rerank-window: 10

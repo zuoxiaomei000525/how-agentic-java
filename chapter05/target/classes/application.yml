@@ -1,0 +1,21 @@
+# 模型服务（OpenAI 兼容接口，示例默认 DeepSeek）
+# 与 Python 版 LLM_BASE_URL / LLM_MODEL_ID / LLM_API_KEY 对应
+spring:
+  ai:
+    openai:
+      base-url: ${BOOK_BASE_URL:https://api.deepseek.com/v1}
+      api-key: ${BOOK_API_KEY:}
+      chat:
+        options:
+          model: ${BOOK_MODEL:deepseek-chat}
+
+# 章节自有配置
+howagentic:
+  chapter05:
+    # 演示运行的数据目录（Feya 记忆库与运行记录，缺省 ./runs/chapter05）
+    data-dir: ${HOWAGENTIC_CH05_DATA_DIR:./runs/chapter05}
+    # 是否在启动演示中调用模型（缺省 false；配置 BOOK_API_KEY 后可置 true 观察完整流程）
+    run-llm: ${HOWAGENTIC_CH05_RUN_LLM:false}
+    # 实验 5-5 本地整理模型服务地址（Python 微调实验保留原样，仅作占位说明）
+    writer-url: ${FEYA_WRITER_URL:http://127.0.0.1:18791/v1}
+    writer-token: ${FEYA_WRITER_TOKEN:}

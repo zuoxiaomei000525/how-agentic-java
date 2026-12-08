@@ -1,0 +1,117 @@
+{
+  "source": "synthetic demo conversation for Java offline demo (ReadbackRunner.demo)",
+  "histories": {
+    "conv-01": [
+      {
+        "id": "D1:1",
+        "speaker": "A",
+        "date": "2023-01-10",
+        "text": "I've been thinking about getting a new laptop."
+      },
+      {
+        "id": "D1:2",
+        "speaker": "B",
+        "date": "2023-01-10",
+        "text": "Oh nice. Do you have a budget in mind?"
+      },
+      {
+        "id": "D1:3",
+        "speaker": "A",
+        "date": "2023-01-10",
+        "text": "Around 2000 dollars. I mostly need it for programming and travel."
+      },
+      {
+        "id": "D1:4",
+        "speaker": "B",
+        "date": "2023-01-10",
+        "text": "Travel? Do you want something light?"
+      },
+      {
+        "id": "D1:5",
+        "speaker": "A",
+        "date": "2023-01-10",
+        "text": "Yes, I travel quite a bit, so weight matters a lot."
+      },
+      {
+        "id": "D1:6",
+        "speaker": "B",
+        "date": "2023-01-10",
+        "text": "What programming languages do you use?"
+      },
+      {
+        "id": "D1:7",
+        "speaker": "A",
+        "date": "2023-01-10",
+        "text": "Just Java, it is the only language I have ever used."
+      },
+      {
+        "id": "D1:8",
+        "speaker": "B",
+        "date": "2023-01-10",
+        "text": "Then you might want a bigger screen for your IDE."
+      },
+      {
+        "id": "D1:9",
+        "speaker": "A",
+        "date": "2023-01-10",
+        "text": "Maybe 14 inches is a good middle ground."
+      },
+      {
+        "id": "D1:10",
+        "speaker": "B",
+        "date": "2023-01-10",
+        "text": "How much RAM do you need?"
+      },
+      {
+        "id": "D1:11",
+        "speaker": "A",
+        "date": "2023-01-10",
+        "text": "At least 16 GB, so the build runs smoothly."
+      },
+      {
+        "id": "D1:12",
+        "speaker": "B",
+        "date": "2023-01-10",
+        "text": "What about storage?"
+      },
+      {
+        "id": "D1:13",
+        "speaker": "A",
+        "date": "2023-01-10",
+        "text": "1 TB would be nice for storing projects."
+      },
+      {
+        "id": "D1:14",
+        "speaker": "B",
+        "date": "2023-01-10",
+        "text": "Have you checked any models yet?"
+      },
+      {
+        "id": "D1:15",
+        "speaker": "A",
+        "date": "2023-01-10",
+        "text": "Not yet, I will compare a few this weekend."
+      },
+      {
+        "id": "D1:16",
+        "speaker": "B",
+        "date": "2023-01-10",
+        "text": "Let me know if you need help choosing."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "conv-01-q1",
+      "conversation": "conv-01",
+      "qa_index": 0,
+      "category": 2,
+      "question": "What laptop budget does the user mention?",
+      "answer": "About 2000 dollars",
+      "evidence": [
+        "D1:3"
+      ],
+      "group": "single"
+    }
+  ]
+}

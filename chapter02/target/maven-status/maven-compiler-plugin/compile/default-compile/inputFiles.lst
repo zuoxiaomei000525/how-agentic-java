@@ -1,0 +1,17 @@
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/Chapter02Application.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/agent/AgentLoop.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/agent/Harness.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/agent/TranscriptWriter.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/core/AgentConfig.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/core/RegistryToolCallback.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/core/SchemaValidator.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/core/ToolRegistry.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/experiment/RecoveryExperiment.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/experiment/RouteExperiment.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/experiment/ValidationExperiment.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/plugin/DiscoveryPlugin.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/plugin/SkillPlugin.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/report/ExperienceReport.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/tools/MapTools.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/tools/PlanTools.java
+/Users/wangwq/ai-workspace/code/how-agentic-java/chapter02/src/main/java/com/howagentic/chapter02/tools/TravelTools.java
