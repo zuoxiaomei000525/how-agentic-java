@@ -1,0 +1,273 @@
+{
+  "title": "咕铛泡面四段动作节奏计划",
+  "shots": [
+    {
+      "id": "s01",
+      "title": "认真准备",
+      "target_seconds": 2,
+      "generation_seconds": null,
+      "duration_reason": "复用已生成镜头，仅保留极短准备感，避免准备段拖长；2秒足以建立郑重状态并切入倒水。",
+      "action": "复用第一镜前2秒，保留咕铛郑重观察台面的准备状态。通过视线引导切到倒水近景，省略拿起水壶的过程，不补写旧片没有的伸手动作。",
+      "start_state": "咕铛站在木台面左侧，保持原片已有姿态；餐罩、杯面与水壶均在当前裁切之外。",
+      "end_state": "保留原片第2秒附近已有视线与身体姿态，随即切倒水近景；不要求旧片新增拿壶、伸手或转身动作。",
+      "video_prompt": "复用 s01-video-v1.mp4 的0–2秒，不新生成。视线引导切到下一镜的倒水近景，拿壶过程由剪辑省略。",
+      "source_path": "s01-video-v1.mp4",
+      "source_in_seconds": 0,
+      "seconds": 2,
+      "editorial_mode": "forward",
+      "timeline_start_seconds": 0
+    },
+    {
+      "id": "s02",
+      "title": "提壶向画外倒热水",
+      "target_seconds": 5,
+      "generation_seconds": 5,
+      "duration_reason": "开头水壶已经倾斜，不再重复起手；5秒用于清楚展示稳定水流、停止倒水、回正和末尾蒸汽，确保实际烹饪动作可见。",
+      "action": "紧凑近景中，咕铛短翅膀自然握住小水壶把手，壶嘴朝下，开头已在倾斜；过程中清楚向画面下边缘之外倒出热水，可见水流与蒸汽，食物始终在画外；结束停止倒水并稍回正。",
+      "start_state": "沿用 s02-pour-keyframe-v2.png：短翅膀已经握住壶把，水壶已倾斜，壶嘴指向画面下方；食物和纸杯完全在画外。",
+      "end_state": "水流已经停止，水壶稍回正，最后蒸汽缓缓上升。剪辑省略放壶、盖罩和摆盘过程，下一镜直接进入已盖罩构图。",
+      "video_prompt": "5秒固定紧凑近景，严格沿用参考图的倾斜水壶、握把接触、台面与光线。0–0.3秒从已经倾斜的起始姿态直接倒水，不再演拿壶和起手。0.3–3.5秒保持清楚连续的热水细流，从壶嘴流向画面下边缘之外，可见自然蒸汽；短翅膀始终握把，不伸长、不悬空。约3.5秒停止水流，3.5–4.2秒轻轻回正水壶，末尾4.2–5秒只留余蒸汽上升，镜头保持近景。食物、纸杯、盘和餐罩全程不入镜。不在本镜盖罩或揭晓，不切成正面中景，不新增物体、角色、字幕、对白或配乐。",
+      "source_path": "s02-pour-video-v2.mp4",
+      "source_in_seconds": 0,
+      "seconds": 5,
+      "editorial_mode": "forward",
+      "timeline_start_seconds": 2,
+      "original_duration_reason": "需要完整看到起手倾斜、稳定出水、蒸汽升起、停止并回正；5秒可避免只推勺子或只看水壶而没有实际倒水。",
+      "reference_images": [
+        "s02-pour-keyframe-v2.png"
+      ],
+      "action_timing": [
+        {
+          "from_seconds": 0,
+          "to_seconds": 3.5,
+          "action": "由已倾斜姿态清楚倒水，杯和食物在画外"
+        },
+        {
+          "from_seconds": 3.5,
+          "to_seconds": 4.2,
+          "action": "停止水流并稍回正"
+        },
+        {
+          "from_seconds": 4.2,
+          "to_seconds": 5,
+          "action": "保留余蒸汽，切至已盖罩正面构图"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "盖罩后的短暂停顿",
+      "target_seconds": 3,
+      "generation_seconds": null,
+      "duration_reason": "复用第三镜前段正反往返维持关闭姿态，仅作短暂期待停顿；3秒内完成停顿并推向揭晓，不与倒水段各占五秒。",
+      "action": "复用第三镜前1.5秒，再反放同一段得到3秒。餐罩始终关闭、杯面完全被遮住；近侧短翅膀已握住面向咕铛的低位侧环，另一翼叉腰。轻微往返仅用于维持期待停顿，不表现盖罩或揭罩动作。",
+      "start_state": "正面中景，咕铛在左、白盘和银色餐罩在右；盘可见，杯完全隐藏。近侧翼握侧环，另一翼叉腰，罩扣在固定盘面上。",
+      "end_state": "回到所选源片开头的关闭姿态：近侧翼握侧环、另一翼叉腰、盘与罩位置不变，准备接揭晓镜头。",
+      "video_prompt": "不新生成。仅复用 s03-video-v1.mp4 的0–1.5秒并反放一次，得到3秒关闭餐罩停顿。明确记录往返剪辑，不冻结补帧，不伪称持续新动作。",
+      "source_path": "s03-video-v1.mp4",
+      "source_in_seconds": 0,
+      "seconds": 3,
+      "editorial_mode": "pingpong",
+      "timeline_start_seconds": 7,
+      "source_window_seconds": 1.5
+    },
+    {
+      "id": "s04",
+      "title": "揭罩露出普通纸杯泡面",
+      "target_seconds": 7,
+      "generation_seconds": 7,
+      "duration_reason": "需要从关闭餐罩开始，完整抬离罩体，清楚展示普通光滑奶白纸杯，再留出得意停顿；7秒保证揭晓与反应都可见，不靠隐式冻结补齐。",
+      "action": "从既有关闭餐罩正面构图开始，近侧翅膀握侧环，另一翅膀叉腰，盘杯不动；先抬起罩，完全抬离后清楚露出普通光滑奶白纸杯泡面，纸杯上缘卷边、下部略窄，黄色面条只在杯口内顶部，不包在杯外；罩完全离开后停顿，咕铛露出得意等待回应。",
+      "start_state": "匹配第三镜末尾正面构图：咕铛在左、白盘和闭合餐罩在右。近侧翼握低位侧环，另一翼叉腰；杯面完全被罩住，白盘始终在原位置。",
+      "end_state": "银色罩保持在盘面外上方的空中，近侧翼仍握同一侧环，另一翼叉腰。白盘与普通奶白纸杯保持原位；杯壁光滑不透明、上缘卷边、下部略窄，只有杯口内有黄色面条。咕铛挺胸略抬下巴，得意停顿。",
+      "video_prompt": "7秒固定正面中景。严格匹配起始参考：灰蓝毛毡鸟咕铛站在左侧木台面，白盘与闭合银色餐罩在右侧；近侧短翅膀已经握住胸口附近的侧环，另一翼叉腰。0–0.3秒保持关闭姿态。0.3–2秒近侧翼通过侧环将整只刚性餐罩缓慢提起并略移到侧上方，侧环与罩体一起移动，不能拉伸翅膀或让罩穿过杯；约2秒完全露出纸杯。杯与盘从头到尾固定不动。揭晓的是普通光滑哑光奶白纸杯，上缘卷边、下部略窄，杯壁不透明且无面条纹理；黄色卷曲面条只能出现在杯口内部顶部，不能包住杯外。2–3秒保持清晰揭晓，3–4.5秒咕铛轻微挺胸并抬下巴，4.5–7秒保留得意等待回应的停顿，仅允许微小自然动作。揭罩后直到结尾一直握侧环把罩悬在空中，不放回盘上、不重新遮杯、不换手、不抓顶部球钮。参考后图仅约束揭晓后的纸杯与角色外形；全程同一机位、角色比例、背景和左侧暖光，无新增角色、字幕、对白或配乐。",
+      "source_path": "s04-cup-video-v2.mp4",
+      "source_in_seconds": 0,
+      "seconds": 7,
+      "editorial_mode": "forward",
+      "timeline_start_seconds": 10,
+      "reference_images": [
+        "reveal-before-v1.png",
+        "reveal-after-v1.png"
+      ],
+      "reference_roles": {
+        "reveal-before-v1.png": "起始构图、关闭罩与侧环握持位置",
+        "reveal-after-v1.png": "普通光滑纸杯材质、杯内面条与揭晓后外形；不把两状态同时拼入一帧"
+      },
+      "action_timing": [
+        {
+          "from_seconds": 0,
+          "to_seconds": 0.3,
+          "action": "关闭姿态接上镜"
+        },
+        {
+          "from_seconds": 0.3,
+          "to_seconds": 2,
+          "action": "握侧环整体揭罩，约2秒露出普通纸杯"
+        },
+        {
+          "from_seconds": 2,
+          "to_seconds": 3,
+          "action": "清楚展示杯面，罩悬空"
+        },
+        {
+          "from_seconds": 3,
+          "to_seconds": 4.5,
+          "action": "轻微挺胸抬下巴"
+        },
+        {
+          "from_seconds": 4.5,
+          "to_seconds": 7,
+          "action": "得意停顿，罩仍持在空中"
+        }
+      ]
+    }
+  ],
+  "version": "timing-v2",
+  "fps": 24,
+  "total_seconds": 17,
+  "total_frames": 408,
+  "coordination_status": "locked_for_generation_by_coordinator",
+  "api_review_approved": false,
+  "video_accepted": false,
+  "coordination_note": "API 文字审阅仍为 false；以下是协调导演对有限分歧的裁定，并非新视频已通过验收。",
+  "style": "16:9，1280×720剪辑，24fps。灰蓝毛毡鸟咕铛、奶白三瓣厨师帽、砖红围裙单奶白口袋、橙色喙与脚；同一深青厨房、木台面、左侧暖光。无对白、无文字、无新增角色；模型音轨不进入剪辑，配乐在本地另加。",
+  "transitions": [
+    {
+      "from": "s01",
+      "to": "s02",
+      "type": "视线引导切近景",
+      "ellipsis": "省略拿壶；旧第一镜不补造伸手或抓壶动作"
+    },
+    {
+      "from": "s02",
+      "to": "s03",
+      "type": "蒸汽末尾硬切并省略时间",
+      "ellipsis": "允许省略放壶、盖罩和摆盘；第三镜起始已经盖好，不暗示连续摄影或实际拍到盖罩"
+    },
+    {
+      "from": "s03",
+      "to": "s04",
+      "type": "同构图姿态衔接",
+      "constraints": "罩关闭，盘位固定；近侧翼握侧环，另一翼叉腰。实际生成后仍须核对边界，不预先声称无跳变。"
+    }
+  ],
+  "beats": [
+    {
+      "kind": "low_drum",
+      "shot_id": "s01",
+      "offset_seconds": 0.3
+    },
+    {
+      "kind": "low_drum",
+      "shot_id": "s02",
+      "offset_seconds": 0.4,
+      "amplitude": 0.16
+    },
+    {
+      "kind": "low_drum",
+      "shot_id": "s03",
+      "offset_seconds": 0.3,
+      "amplitude": 0.19
+    },
+    {
+      "kind": "rising_note",
+      "shot_id": "s03",
+      "offset_seconds": 1.9,
+      "frequency_hz": 247
+    },
+    {
+      "kind": "rising_note",
+      "shot_id": "s04",
+      "offset_seconds": 0.5,
+      "frequency_hz": 294
+    },
+    {
+      "kind": "rising_note",
+      "shot_id": "s04",
+      "offset_seconds": 1.5,
+      "duration_seconds": 0.35,
+      "frequency_hz": 370
+    },
+    {
+      "kind": "electronic_tap",
+      "shot_id": "s04",
+      "offset_seconds": 3.5
+    },
+    {
+      "kind": "electronic_tap",
+      "shot_id": "s04",
+      "offset_seconds": 3.86,
+      "frequency_hz": 1100,
+      "amplitude": 0.16
+    },
+    {
+      "kind": "signature_low",
+      "shot_id": "s04",
+      "offset_seconds": 5.6
+    },
+    {
+      "kind": "signature_high",
+      "shot_id": "s04",
+      "offset_seconds": 5.9
+    },
+    {
+      "kind": "water_pour",
+      "shot_id": "s02",
+      "offset_seconds": 0.5,
+      "duration_seconds": 2.9,
+      "frequency_hz": 1800,
+      "amplitude": 0.18
+    },
+    {
+      "kind": "metal_lid",
+      "shot_id": "s04",
+      "offset_seconds": 0.9,
+      "duration_seconds": 0.3,
+      "frequency_hz": 960,
+      "amplitude": 0.065
+    },
+    {
+      "kind": "metal_lid",
+      "shot_id": "s04",
+      "offset_seconds": 1.5,
+      "duration_seconds": 0.22,
+      "frequency_hz": 1310,
+      "amplitude": 0.035
+    }
+  ],
+  "sound_policy": {
+    "reveal_global_seconds": 12,
+    "preparation_music_ends_seconds": 11.85,
+    "silence_after_reveal_until_seconds": 13.5,
+    "electronic_taps_global_seconds": [
+      13.5,
+      13.86
+    ],
+    "signature_global_seconds": [
+      15.6,
+      15.9
+    ],
+    "human_laughter": false,
+    "human_applause": false,
+    "model_audio_used": false,
+    "audio_listened": false,
+    "sound_revision": "sound-v3; original generation plan remains unchanged",
+    "water_pour_global_range_seconds": [
+      2.5,
+      5.4
+    ],
+    "metal_contacts_global_ranges_seconds": [
+      [
+        10.9,
+        11.2
+      ],
+      [
+        11.5,
+        11.72
+      ]
+    ],
+    "sound_sources": "全部为本地原创程序合成：流水使用柔化过滤噪声与流动起伏，揭罩使用短促轻微多频金属声；无采样、无下载音效、无真人笑声或掌声。",
+    "sonic_intent": "保留原有稀疏鼓点、上行音、电子拍击与结尾双音；水声渐起渐止，金属声不做大钟式低频长鸣。技术检验不代表已试听。"
+  }
+}

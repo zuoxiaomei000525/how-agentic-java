@@ -1,0 +1,127 @@
+{
+  "source_commit": "2faa26afb1577fafd074afbc2a04529b966ba4e1",
+  "source_seed": 42,
+  "source_file_sha256": "8d590369c23c8e58ba6508298aeedabc9aa702ae1b55537a3e4fd057f98b1814",
+  "selection": "First seed in the fixed protocol; not selected by model outcome",
+  "original": {
+    "n": 6,
+    "duration": 60,
+    "search_start_utc": 540,
+    "search_end_utc": 900,
+    "tick": 30,
+    "participants_busy_utc": [
+      [
+        [
+          690,
+          810
+        ]
+      ],
+      [
+        [
+          540,
+          780
+        ]
+      ],
+      [
+        [
+          540,
+          690
+        ]
+      ],
+      [
+        [
+          600,
+          810
+        ]
+      ],
+      [
+        [
+          630,
+          840
+        ]
+      ],
+      [
+        [
+          630,
+          780
+        ]
+      ]
+    ],
+    "names": [
+      "Alice",
+      "Bob",
+      "Carol",
+      "Dave",
+      "Erin",
+      "Frank"
+    ],
+    "ids1": [
+      0,
+      1,
+      2
+    ],
+    "ids2": [
+      3,
+      4,
+      5
+    ]
+  },
+  "changed": {
+    "n": 6,
+    "duration": 60,
+    "search_start_utc": 540,
+    "search_end_utc": 900,
+    "tick": 30,
+    "participants_busy_utc": [
+      [
+        [
+          690,
+          810
+        ]
+      ],
+      [
+        [
+          540,
+          780
+        ]
+      ],
+      [
+        [
+          540,
+          690
+        ]
+      ],
+      [
+        [
+          600,
+          810
+        ]
+      ],
+      [],
+      [
+        [
+          630,
+          780
+        ]
+      ]
+    ],
+    "names": [
+      "Alice",
+      "Bob",
+      "Carol",
+      "Dave",
+      "Erin",
+      "Frank"
+    ],
+    "ids1": [
+      0,
+      1,
+      2
+    ],
+    "ids2": [
+      3,
+      4,
+      5
+    ]
+  }
+}

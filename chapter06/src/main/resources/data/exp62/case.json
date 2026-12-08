@@ -1,0 +1,6 @@
+{
+  "request": "等待有些拖。只改第三镜和它的两个提示音，把成片控制在16秒内；给我两个节奏不同的剪法。",
+  "followup": "就按你刚才的第{choice}种剪，倒水和揭晓段保持原样。",
+  "choice": 2,
+  "constraints": {"min_wait_seconds": 1.5, "max_total_seconds": 16}
+}

@@ -1,0 +1,21 @@
+# 模型服务（OpenAI 兼容接口，示例默认 DeepSeek）
+spring:
+  ai:
+    openai:
+      base-url: ${BOOK_BASE_URL:https://api.deepseek.com/v1}
+      api-key: ${BOOK_API_KEY:}
+      chat:
+        options:
+          model: ${BOOK_MODEL:deepseek-chat}
+
+# 第 6 章自有配置
+howagentic:
+  chapter06:
+    # 运行输出目录（各实验在其下按 <实验名>/<时间戳> 建子目录）
+    output-dir: ${HOWAGENTIC_OUTPUT_DIR:./runs}
+    # 原片素材目录（对应 Python 版 film_studio/examples/gudang）。
+    # 缺省时指向同仓库的 Python 素材目录（相对本模块：.. → how-agentic-java，../.. → code）；
+    # 不存在则仅保留素材文件名、跳过存在性检查，以便在不带视频素材包的环境下仍可完成文字实验与范围校验。
+    media-dir: ${HOWAGENTIC_MEDIA_DIR:../../how-agentic/code/chapter06/film_studio/examples/gudang}
+    # 模型调用上限相关参数（对应 Python 版 LLM_STREAM / LLM_*_TIMEOUT，见 README）
+    request-cap: ${HOWAGENTIC_REQUEST_CAP:48}
