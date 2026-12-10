@@ -1,0 +1,24 @@
+# 许可声明
+
+## 课程内容（含 Java 版改编）
+
+本仓库的课程内容（`course/` 目录：正文章节、阅读指引、Java 版说明等）改编自 Datawhale 开源教材
+**《从零开始设计智能体》（How-Agentic）**，原仓库：<https://github.com/datawhalechina/how-agentic>。
+
+原教材采用 **知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）**。
+本仓库作为其衍生作品，同样适用 **CC BY-NC-SA 4.0**：
+
+- **署名（BY）**：须注明原作者 Datawhale（datawhalechina）及原仓库链接；
+- **非商业性使用（NC）**：不得用于商业目的；
+- **相同方式共享（SA）**：基于本内容再创作的衍生作品，必须采用相同许可协议发布。
+
+许可全文：<https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh>
+
+## 各章节 Java 代码
+
+`chapter01`–`chapter10` 模块的 Java 实现是对原教材配套 Python 代码的转换（改编），
+作为原作品的衍生作品，同样遵循上述 CC BY-NC-SA 4.0 许可。
+
+## 改编与维护
+
+Java 版改编维护：王文琪（DeepSeek Harness 辅助完成，2026-12）。

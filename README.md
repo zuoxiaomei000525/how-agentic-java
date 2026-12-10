@@ -9,6 +9,18 @@
 原课程基于 Python，直接调用 OpenAI 兼容接口（DeepSeek）+ Tavily 等外部服务。
 本仓库在保留课程全部**机制与实验结构**的前提下，把代码转换为 Java 实现，框架选用 **Spring AI**（Spring Boot 4.1.1 + Spring AI 2.0.0 + Java 17）——与该工作区研发交付平台的技术栈（Java 17 / Spring Boot / Spring AI MCP）一致。
 
+## 课程内容（course/）
+
+完整的中文教材正文（含 Java 化代码）在 **`course/`** 目录，与代码仓库配套发布：
+
+- [course/README.md](course/README.md) — 课程主页（上下篇章节表 + 双语言代码对照）
+- [course/00-阅读指引.md](course/00-阅读指引.md) — 三条阅读路线 + 逐章导读 + 学习方法
+- [course/Java版说明.md](course/Java版说明.md) — Java/Spring AI 迁移说明（转换范围/原则/差异）
+- `course/01-认识智能体.md` … `course/10-Agent-Infra.md` — 十章正文（代码块已同步为 Java 实现）
+- `course/assets/` — 章节插图
+
+> ⚠️ **许可**：本仓库课程内容改编自 Datawhale 开源教材《从零开始设计智能体》，采用 **CC BY-NC-SA 4.0**（署名-非商业-相同方式共享）。详见 [LICENSE](LICENSE)。
+
 ## 模块结构（Maven 多模块）
 
 | 模块 | 章节 | 转换状态 |
