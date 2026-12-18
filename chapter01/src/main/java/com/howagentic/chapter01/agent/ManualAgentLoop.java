@@ -50,7 +50,7 @@ public class ManualAgentLoop {
         for (int round = 0; round < maxCalls; round++) {
             // 使用模型专属 OpenAiChatOptions 而非泛型 ToolCallingChatOptions，
             // 保证运行时与 OpenAI 兼容接口（含工具调用）完全匹配。
-            OpenAiChatOptions options = OpenAiChatOptions.builder()
+            OpenAiChatOptions options = OpenAiChatOptions.builder().model(chatModel.getDefaultOptions().getModel())
                     .toolCallbacks(toolCallbacks)
                     .build();
             ChatResponse response = chatModel.call(new Prompt(messages, options));

@@ -1,20 +1,24 @@
 package com.howagentic.chapter01.tools;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
 /**
@@ -31,15 +35,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class TravelTools {
 
-    private final Path documentsDir;
+    private final Resource documentsRoot;
     private final String tavilyApiKey;
     private final HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(15)).build();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public TravelTools(@Value("${howagentic.chapter01.documents-dir:./documents}") String documentsDir,
+    public TravelTools(@Value("${howagentic.chapter01.documents-dir:classpath:documents/}") String documentsDir,
+                       ResourceLoader resourceLoader,
                        @Value("${tavily.api-key:}") String tavilyApiKey) {
-        this.documentsDir = Path.of(documentsDir).toAbsolutePath().normalize();
+        this.documentsRoot = resourceLoader.getResource(documentsDir);
         this.tavilyApiKey = tavilyApiKey;
     }
 
@@ -48,18 +53,22 @@ public class TravelTools {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("name 必须是非空的相对文件路径");
         }
-        Path relative = Path.of(name);
-        Path path = documentsDir.resolve(relative).normalize();
-        // 文件必须位于资料目录内，不能通过上级路径越界读取。
-        if (!path.startsWith(documentsDir)) {
+        // 防越界：拒绝上级路径、绝对路径及带协议的路径。
+        if (name.contains("..") || name.startsWith("/") || name.startsWith("\\") || name.contains(":")) {
             throw new IllegalArgumentException("只允许读取资料目录内的文件");
         }
-        if (!Files.isRegularFile(path)) {
-            throw new IllegalArgumentException("文件不存在");
-        }
         try {
-            return Map.of("ok", true, "name", name, "text", Files.readString(path));
-        } catch (Exception e) {
+            Resource file = documentsRoot.createRelative(name);
+            if (!file.exists()) {
+                throw new IllegalArgumentException("文件不存在");
+            }
+            try (InputStream in = file.getInputStream()) {
+                String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                return Map.of("ok", true, "name", name, "text", text);
+            }
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (IOException e) {
             throw new IllegalArgumentException("文件无法读取：" + e.getMessage());
         }
     }
@@ -94,10 +103,13 @@ public class TravelTools {
             }
             TavilyResponse parsed = objectMapper.readValue(response.body(), TavilyResponse.class);
             List<Map<String, Object>> results = parsed.results().stream()
-                    .map(r -> Map.<String, Object>of(
-                            "title", r.title(),
-                            "url", r.url(),
-                            "content", r.content().length() > 1500 ? r.content().substring(0, 1500) : r.content()))
+                    .map(r -> {
+                        String content = r.content() == null ? "" : r.content();
+                        return Map.<String, Object>of(
+                                "title", r.title(),
+                                "url", r.url(),
+                                "content", content.length() > 1500 ? content.substring(0, 1500) : content);
+                    })
                     .toList();
             return Map.of("ok", true, "query", query, "results", results);
         } catch (Exception e) {
@@ -105,8 +117,10 @@ public class TravelTools {
         }
     }
 
-    /** Tavily /search 响应（只取用到的字段）。 */
+    /** Tavily /search 响应（只取用到的字段，忽略 score 等新增字段）。 */
+    @JsonIgnoreProperties(ignoreUnknown = true)
     record TavilyResponse(List<Result> results) {
+        @JsonIgnoreProperties(ignoreUnknown = true)
         record Result(String title, String url, String content) {
         }
     }

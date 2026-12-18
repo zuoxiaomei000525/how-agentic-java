@@ -2,11 +2,11 @@
 spring:
   ai:
     openai:
-      base-url: ${BOOK_BASE_URL:https://api.deepseek.com/v1}
+      base-url: ${BOOK_BASE_URL:https://api.deepseek.com}
       api-key: ${BOOK_API_KEY:}
       chat:
-        options:
-          model: ${BOOK_MODEL:deepseek-chat}
+        model: deepseek-flash
+      timeout: 180s          # 新增：把 60s 调到 180s，给推理留足时间
 
 # Tavily 网页搜索服务
 tavily:
@@ -15,5 +15,5 @@ tavily:
 # 章节目录（travel_assistant 的工作目录）
 howagentic:
   chapter01:
-    documents-dir: ${HOWAGENTIC_DOCS_DIR:./documents}
+    documents-dir: classpath:/documents/
     output-dir: ${HOWAGENTIC_OUTPUT_DIR:./runs}
